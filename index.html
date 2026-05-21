@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Gestión de Datos con Excel y Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .sena-green { color: #39A900; }
+        .bg-sena-green { background-color: #39A900; }
+        .transition-all { transition: all 0.3s ease; }
+        
+        .micro-section { display: none; }
+        .micro-section.active { display: block; animation: fadeIn 0.5s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-shadow { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+        
+        button:focus, input[type="radio"]:focus + label { 
+            outline: 3px solid #39A900; 
+            outline-offset: 2px; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-white border-b sticky top-0 z-50 p-4">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-sena-green rounded-full flex items-center justify-center text-white font-bold" aria-hidden="true">S</div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800">Guía de Aprendizaje: Excel y Access</h1>
+                    <p class="text-xs text-slate-500">Modelo Pedagógico Integrado (SENA - Gagné)</p>
+                </div>
+            </div>
+            <div class="flex flex-col items-end w-full md:w-auto" aria-live="polite">
+                <div class="flex justify-between w-full mb-1 text-xs font-semibold text-slate-500">
+                    <span>PROGRESO DE LA SESIÓN</span>
+                    <span id="progress-text">0%</span>
+                </div>
+                <div class="w-full md:w-64 bg-slate-200 rounded-full h-2.5" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-container">
+                    <div id="progress-bar" class="bg-sena-green h-2.5 rounded-full transition-all" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow p-4 md:p-8 max-w-4xl mx-auto w-full">
+        
+        <!-- MICRO 1: EL RETO + EVALUACIÓN DIAGNÓSTICA -->
+        <section id="micro1" class="micro-section active" aria-labelledby="title-micro1">
+            <div class="bg-white rounded-2xl p-6 md:p-10 card-shadow border-t-8 border-sena-green">
+                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">
+                    Micro 1: El Reto y Saberes Previos (5 min)
+                </span>
+                
+                <h2 id="title-micro1" class="text-3xl font-bold mb-4 text-slate-900">¿Cómo controlan las empresas sus datos?</h2>
+                <p class="text-slate-600 text-sm mb-6">Para conectar esta sesión con tu entorno, selecciona el sector económico donde trabajas o tienes mayor interés. Adaptaremos el caso y el diagnóstico para ti:</p>
+
+                <!-- Selector de Sector Productivo (DUA - Motivación y Representación) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+                    <button onclick="selectSector('logistica')" id="btn-sec-logistica" class="sector-btn p-3 bg-slate-100 hover:bg-slate-200 border-2 border-transparent rounded-xl text-center transition-all">
+                        <span class="text-2xl block mb-1">🚚</span>
+                        <span class="text-xs font-bold text-slate-700">Logística</span>
+                    </button>
+                    <button onclick="selectSector('administrativo')" id="btn-sec-administrativo" class="sector-btn p-3 bg-slate-100 hover:bg-slate-200 border-2 border-transparent rounded-xl text-center transition-all">
+                        <span class="text-2xl block mb-1">💼</span>
+                        <span class="text-xs font-bold text-slate-700">Administrativo</span>
+                    </button>
+                    <button onclick="selectSector('finanzas')" id="btn-sec-finanzas" class="sector-btn p-3 bg-slate-100 hover:bg-slate-200 border-2 border-transparent rounded-xl text-center transition-all">
+                        <span class="text-2xl block mb-1">📈</span>
+                        <span class="text-xs font-bold text-slate-700">Finanzas</span>
+                    </button>
+                    <button onclick="selectSector('salud')" id="btn-sec-salud" class="sector-btn p-3 bg-slate-100 hover:bg-slate-200 border-2 border-transparent rounded-xl text-center transition-all">
+                        <span class="text-2xl block mb-1">🏥</span>
+                        <span class="text-xs font-bold text-slate-700">Salud</span>
+                    </button>
+                </div>
+
+                <!-- Desafío del Día Dinámico / Activador de Curiosidad -->
+                <div class="bg-orange-50 border-l-4 border-orange-500 p-6 mb-8 rounded-r-lg shadow-sm" role="region" aria-label="Caso Práctico Sector Productivo">
+                    <h3 class="flex items-center text-orange-800 font-bold mb-2 text-lg">
+                        <svg class="w-6 h-6 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        🚨 El Reto: <span id="case-title">Selecciona un sector para ver el caso práctico</span>
+                    </h3>
+                    <p id="case-description" class="text-orange-950 leading-relaxed text-sm italic">
+                        Por favor, selecciona uno de los cuatro botones de arriba para activar el estimulador de curiosidad pedagógica.
+                    </p>
+                    <p class="text-orange-900 mt-3 text-xs font-semibold" id="case-question">
+                        ¿Cómo puede un software evitar que un error humano detenga la operación o dañe la base de datos?
+                    </p>
+                </div>
+
+                <!-- Bloque de Conexión de Saberes Previos - DUA -->
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-5 mb-8">
+                    <h3 class="text-indigo-900 font-bold text-base mb-2 flex items-center gap-2">
+                        <span>💡</span> Conecta con tus Experiencias Reales
+                    </h3>
+                    <p class="text-indigo-950 text-xs mb-4">
+                        Antes de realizar la evaluación conceptual, haz memoria. Selecciona las situaciones frustrantes con las que te hayas topado alguna vez en tu experiencia cotidiana:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="experience-checklist">
+                        <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-indigo-100 hover:border-indigo-400 cursor-pointer transition-all">
+                            <input type="checkbox" id="exp1" class="mt-1 accent-indigo-600 rounded">
+                            <span class="text-xs text-slate-700">"Perdí información valiosa en un archivo de Excel porque el computador se cerró de repente."</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-indigo-100 hover:border-indigo-400 cursor-pointer transition-all">
+                            <input type="checkbox" id="exp2" class="mt-1 accent-indigo-600 rounded">
+                            <span class="text-xs text-slate-700">"Vi registros duplicados de un mismo cliente o producto con nombres ligeramente mal escritos."</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-indigo-100 hover:border-indigo-400 cursor-pointer transition-all">
+                            <input type="checkbox" id="exp3" class="mt-1 accent-indigo-600 rounded">
+                            <span class="text-xs text-slate-700">"Intenté abrir una hoja de cálculo compartida y el sistema se bloqueó o no me permitió escribir simultáneamente."</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-indigo-100 hover:border-indigo-400 cursor-pointer transition-all">
+                            <input type="checkbox" id="exp4" class="mt-1 accent-indigo-600 rounded">
+                            <span class="text-xs text-slate-700">"Un compañero borró o alteró una celda que contenía una fórmula crítica, arruinando todo el informe."</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Evaluación Diagnóstica Inicial -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center">
+                        <span class="mr-2 text-xl">🧠</span> 
+                        Evaluación Diagnóstica: Valora tus Saberes Previos
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-6">
+                        Responde a conciencia las siguientes tres preguntas. Tus respuestas nos indicarán tu punto de partida conceptual en administración de datos.
+                    </p>
+
+                    <div class="space-y-6" id="diagnostic-quiz">
+                        <!-- Pregunta Diagnóstica 1 -->
+                        <div>
+                            <p class="font-semibold text-slate-700 text-sm mb-3">1. ¿Por qué se considera peligroso utilizar Excel como la base de datos transaccional central de una corporación?</p>
+                            <div class="grid grid-cols-1 gap-2 text-xs">
+                                <label class="flex items-start p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100 transition-all gap-3">
+                                    <input type="radio" name="diag-q1" value="A" class="mt-0.5 accent-green-600">
+                                    <span>Porque Excel no permite realizar sumas automáticas, promedios ni visualizaciones en tiempo real.</span>
+                                </label>
+                                <label class="flex items-start p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100 transition-all gap-3">
+                                    <input type="radio" name="diag-q1" value="B" class="mt-0.5 accent-green-600">
+                                    <span>Porque carece de un motor de concurrencia seguro, permite libremente duplicar datos y no tiene auditoría de escritura automática.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta Diagnóstica 2 -->
+                        <div>
+                            <p class="font-semibold text-slate-700 text-sm mb-3">2. Si deseas que un sistema impida que un cajero o auxiliar registre una venta para un código de cliente que no existe, ¿qué regla debes aplicar?</p>
+                            <div class="grid grid-cols-1 gap-2 text-xs">
+                                <label class="flex items-start p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100 transition-all gap-3">
+                                    <input type="radio" name="diag-q2" value="A" class="mt-0.5 accent-green-600">
+                                    <span>Configurar una regla de Integridad Referencial que relacione la tabla Clientes con la tabla Ventas.</span>
+                                </label>
+                                <label class="flex items-start p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100 transition-all gap-3">
+                                    <input type="radio" name="diag-q2" value="B" class="mt-0.5 accent-green-600">
+                                    <span>Colocar una advertencia textual en una celda en blanco esperando que el operario la lea y la respete.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta Diagnóstica 3 -->
+                        <div>
+                            <p class="font-semibold text-slate-700 text-sm mb-3">3. Cuando los datos de una empresa están distribuidos en diferentes áreas de negocio, ¿cuál es la mejor arquitectura para administrarlos eficientemente?</p>
+                            <div class="grid grid-cols-1 gap-2 text-xs">
+                                <label class="flex items-start p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100 transition-all gap-3">
+                                    <input type="radio" name="diag-q3" value="A" class="mt-0.5 accent-green-600">
+                                    <span>Crear un libro de Excel plano con hojas independientes para cada sucursal y unirlas con fórmulas tradicionales.</span>
+                                </label>
+                                <label class="flex items-start p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100 transition-all gap-3">
+                                    <input type="radio" name="diag-q3" value="B" class="mt-0.5 accent-green-600">
+                                    <span>Normalizar los datos y estructurarlos mediante tablas relacionadas dentro de un motor relacional como Access.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Evaluar Saberes Previos -->
+                    <button onclick="evaluateDiagnostic()" id="btn-diagnostic" class="mt-6 w-full md:w-auto bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                        <span>Procesar mi diagnóstico inicial</span>
+                    </button>
+
+                    <!-- Resultado Diagnóstico -->
+                    <div id="diagnostic-result" class="hidden mt-6 p-4 rounded-xl border-l-4 transition-all animate-fadeIn">
+                        <!-- Inyectado dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Botón de Navegación (Desbloqueado tras completar diagnóstico) -->
+                <div id="challenge-action" class="hidden">
+                    <button onclick="navigate(2)" class="w-full md:w-auto bg-sena-green hover:bg-green-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                        <span>Iniciar la Guía Técnica</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 2: EL CONTENIDO -->
+        <section id="micro2" class="micro-section" aria-labelledby="title-micro2">
+            <div class="bg-white rounded-2xl p-6 md:p-10 card-shadow border-t-8 border-blue-500">
+                <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">
+                    Micro 2: El Contenido (10 min)
+                </span>
+                <h2 id="title-micro2" class="text-3xl font-bold mb-4 text-slate-900">Ecosistemas de Datos Administrativos</h2>
+                <p class="text-slate-600 mb-8">
+                    <strong>Objetivo de Competencia:</strong> Determinar la herramienta óptima para el almacenamiento y análisis de la información de acuerdo con los requerimientos empresariales.
+                </p>
+
+                <!-- EVALUACIÓN DIAGNÓSTICA DE ENTRADA AL CONTENIDO -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-8">
+                    <h3 class="text-lg font-bold text-amber-900 mb-2 flex items-center">
+                        <span class="mr-2 text-xl">🔍</span> 
+                        Diagnóstico Técnico: ¿Por qué fallan los sistemas?
+                    </h3>
+                    <p class="text-xs text-amber-950 mb-4">
+                        Antes de explorar la teoría, analicemos tu intuición técnica frente a una anomalía crítica de bases de datos de tu sector.
+                    </p>
+                    
+                    <div class="p-4 bg-white rounded-lg border border-amber-100 shadow-sm mb-4">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wide text-amber-600 block mb-1">Anomalía del Sector (<span id="m2-diag-sector-label" class="capitalize">Logística</span>)</span>
+                        <p id="m2-diag-problem-desc" class="text-sm text-slate-700 font-medium">
+                            Cargando escenario de anomalía...
+                        </p>
+                    </div>
+
+                    <div class="space-y-3" id="m2-diagnostic-quiz">
+                        <p class="font-semibold text-slate-700 text-xs mb-2">Según tu experiencia laboral y sentido común, ¿cuál es la causa estructural de esta anomalía?</p>
+                        <div class="grid grid-cols-1 gap-2 text-xs">
+                            <label class="flex items-start p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-all gap-3">
+                                <input type="radio" name="m2-diag-q" value="A" class="mt-0.5 accent-amber-600">
+                                <span id="m2-diag-optA">Opción A...</span>
+                            </label>
+                            <label class="flex items-start p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-all gap-3">
+                                <input type="radio" name="m2-diag-q" value="B" class="mt-0.5 accent-amber-600">
+                                <span id="m2-diag-optB">Opción B...</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="evaluateMicro2Diagnostic()" id="btn-m2-diagnostic" class="mt-4 w-full md:w-auto bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-5 rounded-xl text-xs shadow transition-all flex items-center justify-center gap-2">
+                        <span>Validar mi hipótesis estructural</span>
+                    </button>
+
+                    <div id="m2-diagnostic-result" class="hidden mt-4 p-4 rounded-xl border-l-4 text-xs transition-all animate-fadeIn"></div>
+                </div>
+
+                <!-- CONTENEDOR DE TEORÍA: Se habilitará al resolver el diagnóstico -->
+                <div id="m2-theory-container" class="opacity-40 pointer-events-none transition-all duration-500 filter blur-[2px]">
+                    <div class="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-xs mb-6 flex items-center justify-between" id="m2-lock-notice">
+                        <span class="font-medium">⚠️ Completa el diagnóstico estructural de arriba para desbloquear el contenido teórico y los videos tutoriales.</span>
+                    </div>
+
+                    <!-- Tabs de Navegación de Contenido -->
+                    <div class="flex border-b mb-6 overflow-x-auto" role="tablist" aria-label="Tecnologías de Datos">
+                        <button onclick="switchTab('excel')" id="btn-tab-excel" role="tab" aria-selected="true" aria-controls="tab-excel" class="px-6 py-3 font-bold border-b-2 border-blue-500 text-blue-600 whitespace-nowrap">MS EXCEL</button>
+                        <button onclick="switchTab('access')" id="btn-tab-access" role="tab" aria-selected="false" aria-controls="tab-access" class="px-6 py-3 font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-600 whitespace-nowrap">MS ACCESS</button>
+                        <button onclick="switchTab('integration')" id="btn-tab-integration" role="tab" aria-selected="false" aria-controls="tab-integration" class="px-6 py-3 font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-600 whitespace-nowrap">INTEGRACIÓN</button>
+                    </div>
+
+                    <!-- Contenido de Tabs: EXCEL -->
+                    <div id="tab-excel" role="tabpanel" aria-labelledby="btn-tab-excel" class="tab-content block">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <h3 class="text-xl font-bold text-green-700 flex items-center gap-2">
+                                    <span>📊</span> El Analista de Datos Rápido
+                                </h3>
+                                <p class="text-slate-600 text-sm">
+                                    Excel es una <strong>hoja de cálculo basada en celdas</strong>. Es excelente para operaciones numéricas directas, análisis financiero a corto plazo e informes interactivos ágiles.
+                                </p>
+                                <ul class="space-y-2 text-sm text-slate-700">
+                                    <li class="flex items-start"><span class="text-green-500 mr-2" aria-hidden="true">✓</span> Proyecciones financieras inmediatas.</li>
+                                    <li class="flex items-start"><span class="text-green-500 mr-2" aria-hidden="true">✓</span> Gráficos visuales y Dashboards gerenciales.</li>
+                                    <li class="flex items-start"><span class="text-green-500 mr-2" aria-hidden="true">✓</span> Análisis ágil mediante Tablas Dinámicas.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 italic text-sm text-slate-600">
+                                <strong>Orientación Metodológica:</strong> El error clásico en las empresas es almacenar millones de filas de transacciones en Excel. Úsalo como capa analítica, no como bodega de almacenamiento.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contenido de Tabs: ACCESS -->
+                    <div id="tab-access" role="tabpanel" aria-labelledby="btn-tab-access" class="tab-content hidden">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <h3 class="text-xl font-bold text-red-700 flex items-center gap-2">
+                                    <span>🗄️</span> El Arquitecto de Base de Datos
+                                </h3>
+                                <p class="text-slate-600 text-sm">
+                                    Access es un <strong>Sistema de Gestión de Bases de Datos Relacionales (RDBMS)</strong>. Utiliza tablas separadas e interconectadas por llaves primarias y foráneas, forzando la consistencia e impidiendo los duplicados.
+                                </p>
+                                <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                                    <li class="flex items-start"><span class="text-red-500 mr-2" aria-hidden="true">✓</span> Estructura relacional libre de redundancias.</li>
+                                    <li class="flex items-start"><span class="text-red-500 mr-2" aria-hidden="true">✓</span> Ingreso seguro de datos mediante Formularios.</li>
+                                    <li class="flex items-start"><span class="text-red-500 mr-2" aria-hidden="true">✓</span> Consultas de datos complejas utilizando lógica SQL.</li>
+                                </ul>
+                                
+                                <!-- Reproducción del Video Tutorial Solicitado -->
+                                <div class="mt-4 border-2 border-slate-200 rounded-xl overflow-hidden bg-slate-950 shadow-inner relative">
+                                    <video id="tutorialVideo" controls class="w-full aspect-video bg-black" aria-label="Tutorial Microsoft Access: Creación de tablas y relaciones">
+                                        <source src="Videos/VIDEOTUTORIAL MICROSOFT ACCESS 2016 CREACION DE TABLAS Y RELACIONES HD.mp4" type="video/mp4">
+                                        Tu navegador no soporta la reproducción de video nativo en HTML5.
+                                    </video>
+                                    
+                                    <div id="video-error-msg" class="hidden absolute inset-0 bg-slate-900 flex flex-col items-center justify-center p-6 text-center z-10">
+                                        <p class="text-yellow-400 font-bold text-sm mb-1">📼 Guía de Recursos Locales</p>
+                                        <p class="text-slate-300 text-xs px-2 mb-2">
+                                            Para ver el video, asegúrate de que el archivo se ubica exactamente en la subcarpeta del proyecto:
+                                        </p>
+                                        <code class="bg-black text-green-400 text-[10px] p-2 rounded block mb-2 font-mono">
+                                            Videos/VIDEOTUTORIAL MICROSOFT ACCESS 2016 CREACION DE TABLAS Y RELACIONES HD.mp4
+                                        </code>
+                                        <span class="text-[10px] text-slate-400 italic">Prueba abrir este HTML mediante Microsoft Edge o un servidor local de desarrollo si falla la reproducción.</span>
+                                    </div>
+                                    
+                                    <div class="p-3 bg-slate-900 text-[10px] text-slate-400 border-t border-slate-800 flex justify-between">
+                                        <span>RECURSO: Video Tutorial</span>
+                                        <span class="font-bold text-slate-300">Videos/VIDEOTUTORIAL...mp4</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 italic text-sm text-slate-600 flex flex-col justify-between">
+                                <div>
+                                    <strong>Orientación Metodológica:</strong> El video muestra cómo configurar las bases relacionales. Fíjate en el minuto donde se crea la <strong>Integridad Referencial</strong>: es la regla de hierro que impide que existan facturas sin clientes válidos.
+                                </div>
+                                <div class="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+                                    <span class="font-bold text-red-800 text-xs block">💡 Importante:</span>
+                                    <span class="text-xs text-red-700">Access permite que múltiples personas actualicen transacciones de forma segura y concurrente sin pisarse la información.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contenido de Tabs: INTEGRACIÓN -->
+                    <div id="tab-integration" role="tabpanel" aria-labelledby="btn-tab-integration" class="tab-content hidden">
+                        <div class="p-6 bg-blue-50 border border-blue-200 rounded-xl">
+                            <h3 class="text-xl font-bold text-blue-900 mb-4 text-center">La Fórmula Perfecta</h3>
+                            <div class="flex flex-col md:flex-row items-center justify-between gap-6 max-w-lg mx-auto">
+                                <div class="text-center p-4 bg-white rounded-xl shadow-sm border border-slate-100 w-full">
+                                    <span class="text-2xl block mb-1">🗄️</span>
+                                    <span class="font-bold text-red-700">MS Access</span>
+                                    <p class="text-xs text-slate-500 mt-1">Almacena de forma ordenada y sin redundancia</p>
+                                </div>
+                                <div class="text-3xl font-bold text-blue-400" aria-hidden="true">➔</div>
+                                <div class="text-center p-4 bg-white rounded-xl shadow-sm border border-slate-100 w-full">
+                                    <span class="text-2xl block mb-1">📊</span>
+                                    <span class="font-bold text-green-700">MS Excel</span>
+                                    <p class="text-xs text-slate-500 mt-1">Se conecta vía Power Query y genera reportes</p>
+                                </div>
+                            </div>
+                            <p class="mt-6 text-sm text-blue-800 leading-relaxed text-center max-w-xl mx-auto">
+                                Al enlazar ambas herramientas, logras automatizar la labor administrativa. La base de datos guarda todo con seguridad, y Excel consulta esos datos en tiempo real para generar reportes dinámicos al instante.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-between gap-4 border-t pt-6">
+                    <button onclick="navigate(1)" class="px-6 py-2 font-semibold text-slate-500 hover:text-slate-700 flex items-center transition-all">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                        Atrás
+                    </button>
+                    <button id="btn-m2-continue" disabled onclick="navigate(3)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-xl shadow-md transition-all opacity-50 cursor-not-allowed">
+                        Continuar a la Práctica
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 3: LA APLICACIÓN Y TOMA DE DECISIONES -->
+        <section id="micro3" class="micro-section" aria-labelledby="title-micro3">
+            <div class="bg-white rounded-2xl p-6 md:p-10 card-shadow border-t-8 border-purple-500">
+                <span class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">
+                    Micro 3: La Aplicación y Auditoría (10 min)
+                </span>
+                
+                <h2 id="title-micro3" class="text-3xl font-bold mb-2 text-slate-900">Mesa de Auditoría Técnica de Datos</h2>
+                <p class="text-slate-600 mb-6 text-sm">
+                    Asume el rol de <strong>Consultor de Soluciones de TI</strong>. Tu misión es reestructurar la gestión de datos del sector seleccionado, resolviendo los vacíos de control técnico que causaron el desastre inicial.
+                </p>
+
+                <!-- Tarjeta de Control del Simulador Contextualizado -->
+                <div class="bg-slate-900 text-slate-100 rounded-xl p-6 mb-6 card-shadow border-b-4 border-purple-600">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4 border-b border-slate-700 pb-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-purple-400 font-bold">Estado del Servidor Corporativo</span>
+                            <h3 id="sim-active-sector-title" class="text-lg font-bold text-white capitalize">Ecosistema: Logística</h3>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="bg-slate-800 px-3 py-1 rounded text-xs">
+                                Desafío: <span id="sim-step-indicator" class="font-bold text-purple-400">1 / 3</span>
+                            </div>
+                            <div class="bg-slate-800 px-3 py-1 rounded text-xs">
+                                Score de Auditoría: <span id="sim-points" class="font-bold text-green-400">0</span> pts
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progreso Interno de Micro 3 -->
+                    <div class="w-full bg-slate-800 rounded-full h-1.5 mb-6">
+                        <div id="sim-progress-bar" class="bg-purple-500 h-1.5 rounded-full transition-all" style="width: 33%"></div>
+                    </div>
+
+                    <!-- Escenario Dinámico Evaluativo -->
+                    <div id="sim-dynamic-card" class="bg-slate-800/50 rounded-lg p-5 border border-slate-700/50 animate-fadeIn">
+                        <span class="text-[10px] font-bold text-yellow-400 uppercase tracking-widest block mb-1" id="sim-challenge-level">Nivel 1: Arquitectura Relacional</span>
+                        <h4 id="sim-challenge-question" class="text-base font-bold text-white mb-4">
+                            Cargando escenario práctico contextualizado...
+                        </h4>
+                        
+                        <!-- Lista de Opciones de Decisión -->
+                        <div id="sim-options-list" class="space-y-3" role="radiogroup" aria-label="Opciones de arquitectura de datos">
+                            <!-- Inyectadas dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Zona de Retroalimentación Inmediata con Explicación del Instructor -->
+                    <div id="sim-immediate-feedback" class="hidden mt-4 p-4 rounded-lg border-l-4 transition-all duration-300">
+                        <!-- Inyectado dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Navegación de la Simulación -->
+                <div class="flex justify-between gap-4 mt-6">
+                    <button id="btn-sim-prev" onclick="changeSimStep(-1)" disabled class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                        ⬅ Reevaluar Decisión Anterior
+                    </button>
+                    <button id="btn-sim-next" onclick="changeSimStep(1)" disabled class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-lg shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        Avanzar al Siguiente Nivel ➡
+                    </button>
+                </div>
+
+                <div class="mt-10 flex justify-between gap-4 border-t pt-6">
+                    <button onclick="navigate(2)" class="px-6 py-2 font-semibold text-slate-500 hover:text-slate-700 flex items-center transition-all">Atrás</button>
+                    <button id="btn-next-to-quiz" disabled onclick="navigate(4)" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-10 rounded-xl shadow-md transition-all opacity-50 cursor-not-allowed">
+                        Ir al Examen Final
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 4: GAMIFICACIÓN Y EVALUACIÓN -->
+        <section id="micro4" class="micro-section" aria-labelledby="title-micro4">
+            <div class="bg-white rounded-2xl p-6 md:p-10 card-shadow border-t-8 border-yellow-500 text-center">
+                <span class="inline-block px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">
+                    Micro 4: Evaluación Final (5 min)
+                </span>
+                <h2 id="title-micro4" class="text-3xl font-bold mb-2 text-slate-900">Valora tus Nuevas Habilidades</h2>
+                <p class="text-slate-500 mb-8">Puntaje acumulado: <span id="current-score" class="font-bold text-yellow-600 text-lg">0</span> pts</p>
+
+                <!-- Cuestionario Digital -->
+                <div id="quiz-container" class="text-left max-w-xl mx-auto space-y-6">
+                    <div id="q1" class="p-6 bg-slate-50 border border-slate-200 rounded-xl">
+                        <span class="text-xs font-bold text-slate-400 block mb-1">PREGUNTA DE EVALUACIÓN</span>
+                        <p class="font-bold text-slate-800 mb-4">¿Cuál es la diferencia fundamental en el almacenamiento de datos entre una hoja de cálculo (Excel) y una base de datos relacional (Access)?</p>
+                        <div class="space-y-3" role="radiogroup" aria-label="Pregunta 1">
+                            <label class="block p-4 bg-white border rounded-xl cursor-pointer hover:bg-slate-50 transition-all flex items-start gap-3">
+                                <input type="radio" name="final-q1" value="a" class="mt-1 accent-yellow-600">
+                                <span>Excel almacena datos estructurados en bases complejas conectadas y Access guarda solo datos contables simples.</span>
+                            </label>
+                            <label class="block p-4 bg-white border rounded-xl cursor-pointer hover:bg-slate-50 transition-all flex items-start gap-3">
+                                <input type="radio" name="final-q1" value="b" class="mt-1 accent-yellow-600">
+                                <span>Excel almacena información en una sola tabla plana bidimensional (celdas), mientras que Access la separa en múltiples tablas relacionadas para evitar duplicación y forzar la consistencia.</span>
+                            </label>
+                            <label class="block p-4 bg-white border rounded-xl cursor-pointer hover:bg-slate-50 transition-all flex items-start gap-3">
+                                <input type="radio" name="final-q1" value="c" class="mt-1 accent-yellow-600">
+                                <span>No existe ninguna diferencia; ambas herramientas operan bajo los mismos algoritmos del sistema operativo de red.</span>
+                            </label>
+                        </div>
+                        <button onclick="checkFinalQuiz()" class="w-full mt-6 bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 rounded-xl transition-all shadow-md">
+                            Finalizar y Obtener Insignia
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback del Examen Final -->
+                <div id="quiz-feedback-error" class="hidden mt-4 p-4 bg-red-50 text-red-700 border border-red-200 rounded-xl max-w-xl mx-auto font-medium" aria-live="assertive"></div>
+
+                <!-- Insignia Digital (Feedback Final) -->
+                <div id="feedback-final" class="hidden mt-8 p-6 bg-green-50 rounded-2xl border-2 border-green-200 max-w-xl mx-auto">
+                    <div class="text-5xl mb-4 animate-bounce">🏆</div>
+                    <h3 class="text-2xl font-bold text-green-800">¡Reto Formativo Superado!</h3>
+                    <p class="text-green-700 mb-6">Felicidades, has integrado exitosamente los conceptos para la administración moderna de datos.</p>
+                    
+                    <div id="badge-container" class="mt-4 flex flex-col items-center justify-center">
+                        <!-- Insignia Digital -->
+                        <div class="relative w-36 h-36 flex items-center justify-center mb-4">
+                            <div class="absolute inset-0 bg-yellow-400 rounded-full animate-pulse opacity-20"></div>
+                            <svg class="w-28 h-28 text-yellow-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <span class="px-4 py-1.5 bg-yellow-100 text-yellow-800 font-extrabold text-xs rounded-full uppercase tracking-wider shadow">
+                            Insignia: Gestor de Datos Pro
+                        </span>
+                    </div>
+                    
+                    <button onclick="location.reload()" class="mt-8 text-sm text-green-600 underline hover:text-green-800 font-medium">
+                        Reiniciar la Guía de Aprendizaje
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="p-6 text-center text-slate-400 text-sm border-t mt-10" role="contentinfo">
+        &copy; 2026 Guía de Aprendizaje Interactiva - Basado en la Metodología SENA y el Diseño de Robert Gagné
+    </footer>
+
+    <!-- LÓGICA DE PROGRAMACIÓN DE LA SPA -->
+    <script>
+        let state = {
+            currentMicro: 1,
+            points: 0,
+            selectedSector: 'logistica',
+            diagnosticCompleted: false,
+            micro2DiagnosticCompleted: false,
+            simStep: 1, // Paso actual de la simulación del Micro 3 (1 a 3)
+            simAnswers: { 1: null, 2: null, 3: null }, // Respuestas del aprendiz
+            quizCompleted: false
+        };
+
+        // Base de datos de casos, anomalías y la simulación interactiva por sector (Micro 3)
+        const sectorData = {
+            logistica: {
+                title: "La Catástrofe de 'Inversiones S.A.'",
+                desc: "Un digitador en la empresa transportadora sobrescribió accidentalmente la celda de dirección de un cliente VIP en un archivo Excel compartido. Resultado: Un contenedor valorado en $15,000 USD fue enviado a la Guajira en vez de Cartagena y el archivo de inventario central se corrompió al ser guardado simultáneamente por otro usuario de bodega.",
+                m2DiagProblem: "Un operario de despacho intentó registrar el envío de un contenedor asociándolo al código de cliente inexistente 'CUST-999' en una hoja de cálculo. El sistema la guardó sin verificar nada. El contenedor ahora flota en el limbo de despachos sin destinatario válido.",
+                m2DiagOptA: "Falta de 'Integridad Referencial' activa: El sistema debió validar automáticamente en la tabla de clientes que el código 'CUST-999' existía antes de autorizar el registro.",
+                m2DiagOptB: "Falta de un memorando administrativo riguroso que exhorte a los operarios de despacho a transcribir los códigos con más cuidado.",
+                m2DiagCorrect: "A",
+                m2DiagFeedbackCorrect: "¡Excelente! Has detectado el verdadero vacío relacional. En una base de datos real (Access), la regla de Integridad Referencial impide físicamente registrar un envío asignado a un ID de cliente inexistente, protegiendo la coherencia comercial.",
+                m2DiagFeedbackIncorrect: "Aunque el error humano ocurre, los avisos manuales no evitan las inconsistencias críticas. La verdadera causa es la carencia de reglas de Integridad Referencial en el almacenamiento. ¡Estúdialo en la pestaña de MS Access!",
+                
+                // Simulación Micro 3
+                simChallenges: [
+                    {
+                        level: "Nivel 1: Arquitectura Relacional de Flota",
+                        question: "Para evitar que el digitador altere o asocie despachos de contenedores a códigos de clientes inexistentes en el nuevo sistema de Inversiones S.A.: ¿Cómo debes estructurar la base de datos en Access?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Crear una tabla 'Despachos' con un campo de texto simple para el nombre del cliente y escribirlo a mano en cada viaje.",
+                                points: 15,
+                                explanation: "Incorrecto y riesgoso. Escribir nombres a mano abre la puerta a errores de tipeo y duplicaciones fatales (Ej. 'VIP S.A.' vs 'VIP SA')."
+                            },
+                            {
+                                id: "B",
+                                text: "Crear una relación uno a muchos vinculando el campo Primary Key 'ID_Cliente' de la tabla 'Clientes' con el campo Foreign Key 'ID_Cliente' de la tabla 'Despachos', activando Integridad Referencial.",
+                                points: 50,
+                                explanation: "¡Excelente decisión de arquitectura! Al enlazar las tablas con integridad referencial, Access bloqueará a nivel de motor cualquier intento de registrar un viaje para un cliente inexistente."
+                            }
+                        ]
+                    },
+                    {
+                        level: "Nivel 2: Concurrencia en Muelle de Despacho",
+                        question: "El personal de bodega indica que cuando dos operadores guardan planillas de carga de contenedores al mismo tiempo, el sistema se bloquea. ¿Cuál es la solución estructural en Access?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Dividir la base de datos: Crear un archivo 'Backend' solo con las tablas en un servidor de red común, y un archivo 'Frontend' con formularios y consultas en cada equipo local.",
+                                points: 50,
+                                explanation: "¡Perfecto! Dividir la base de datos permite que cada operario use su propia instancia local de consulta mientras un único motor centralizado gestiona la concurrencia en red con seguridad."
+                            },
+                            {
+                                id: "B",
+                                text: "Mantener un único archivo de Access centralizado y configurar un sistema de avisos de voz en el muelle para avisar verbalmente cuándo un usuario sale del archivo.",
+                                points: 10,
+                                explanation: "Mala solución operacional. Los métodos humanos de coordinación fallan ante cargas de trabajo intensas y no resuelven la limitación técnica de concurrencia."
+                            }
+                        ]
+                    },
+                    {
+                        level: "Nivel 3: Inteligencia de Negocio e Indicadores",
+                        question: "El Director de Operaciones te exige un tablero visual en tiempo real que muestre las demoras por transportadora. ¿Cuál es el diseño óptimo de integración?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Crear reportes impresos nativos dentro de Access y pedirle a una asistente administrativa que los transcriba manualmente a Excel para graficar.",
+                                points: 15,
+                                explanation: "Muy ineficiente. La transcripción manual destruye el propósito de la automatización y vuelve a introducir el riesgo de error humano."
+                            },
+                            {
+                                id: "B",
+                                text: "Estructurar la consulta de tiempos de demora en Access, conectarla desde MS Excel mediante Power Query para automatizar la importación, y crear un Pivot Dashboard dinámico en Excel.",
+                                points: 50,
+                                explanation: "¡Absolutamente brillante! Esta integración combina el poder de almacenamiento estructurado de Access con la flexibilidad inigualable de análisis visual y gráficos de Excel."
+                            }
+                        ]
+                    }
+                ]
+            },
+            administrativo: {
+                title: "El Colapso del Evento Corporativo",
+                desc: "Two secretarias de un prestigioso centro de eventos abrieron la misma agenda de Excel compartida al mismo tiempo. Ambas agendaron el Gran Salón el mismo día a la misma hora para dos empresas diferentes de tecnología. Al final, se descubrió el cruce solo cuando llegaron los invitados de ambos eventos, lo que costó indemnizaciones de $12,000 USD y un grave daño reputacional.",
+                m2DiagProblem: "Una recepcionista registró una reservación de sala bajo el código de departamento 'DEP-99'. Nadie notó que el departamento 'DEP-99' (Mercadeo) había sido clausurado el mes pasado. El cobro del evento se cargó a un presupuesto fantasma.",
+                m2DiagOptA: "Falta de una restricción automática de consistencia de llaves (Foreign Key) que verifique la existencia y vigencia del departamento.",
+                m2DiagOptB: "Falta de supervisión visual diaria del libro de Excel por parte del área de auditoría para verificar discrepancias.",
+                m2DiagCorrect: "A",
+                m2DiagFeedbackCorrect: "¡Acertado! Las relaciones entre tablas con restricciones estrictas de Access bloquean registros que intenten usar códigos obsoletos o no vigentes, automatizando la auditoría operacional.",
+                m2DiagFeedbackIncorrect: "La auditoría visual quita tiempo valioso y no previene el error inicial. La causa raíz es la ausencia de reglas estructurales de base de datos relacional. Revisa la pestaña de MS Access.",
+                
+                // Simulación Micro 3
+                simChallenges: [
+                    {
+                        level: "Nivel 1: Arquitectura de Reserva de Espacios",
+                        question: "Para evitar el doble agendamiento de salas y asegurar que cada solicitud esté ligada a un departamento válido de la empresa, ¿cómo configuras las tablas relacionales en Access?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Generar una relación entre la tabla 'Departamentos' y la tabla 'Reservaciones' basada en el código de departamento, aplicando integridad de datos referencial y restricción de índice único combinado para Fecha/Hora/Sala.",
+                                points: 50,
+                                explanation: "¡Espléndido! El índice único combinado en Access impide técnicamente registrar dos eventos en el mismo bloque temporal y espacio, eliminando el riesgo de duplicación."
+                            },
+                            {
+                                id: "B",
+                                text: "Guardar todas las reservas en hojas de Excel independientes y mandar correos grupales cada vez que se agregue una nueva fila.",
+                                points: 15,
+                                explanation: "Solución de alta carga de trabajo que no previene el cruce de datos instantáneo si se abren o consultan de forma simultánea."
+                            }
+                        ]
+                    },
+                    {
+                        level: "Nivel 2: Interfaz Segura para Recepción",
+                        question: "Se requiere que las secretarias registren las reservas de salas rápidamente, pero sin que puedan modificar las tablas maestras de departamentos o ver los presupuestos financieros confidenciales. ¿Cuál es el diseño apropiado?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Darles acceso directo al backend de Access y bloquear la edición de columnas aplicando filtros manuales simples en la barra de tareas.",
+                                points: 20,
+                                explanation: "Inseguro. Cualquier usuario con acceso a las tablas puede saltarse las vistas filtradas y comprometer la seguridad estructural de la base de datos."
+                            },
+                            {
+                                id: "B",
+                                text: "Diseñar un Formulario en Access para la captura de reservas que utilice cuadros de lista desplegable enlazados a la tabla Departamentos, ocultando las pestañas de tablas maestras del panel de navegación.",
+                                points: 50,
+                                explanation: "¡Exacto! El formulario aísla al usuario de la estructura directa de la base de datos, garantizando usabilidad, velocidad y cumplimiento de políticas de seguridad."
+                            }
+                        ]
+                    },
+                    {
+                        level: "Nivel 3: Reportería Operacional de Ocupación",
+                        question: "La Dirección General necesita evaluar mensualmente la ocupación de salas para justificar una ampliación de la sede. ¿Cómo se debe planear la entrega de esta información?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Usar Power Query de Excel para conectarse a las tablas de reservas históricas en Access y modelar un gráfico de áreas apiladas que muestre la tendencia de ocupación por hora.",
+                                points: 50,
+                                explanation: "¡Brillante! Aprovechas el motor de base de datos estable para el almacenamiento a largo plazo y la potencia de visualización de Excel para la argumentación estratégica."
+                            },
+                            {
+                                id: "B",
+                                text: "Hacer cálculos manuales en una calculadora física y escribir el informe final en un procesador de texto de uso común.",
+                                points: 10,
+                                explanation: "Inaceptable para un entorno profesional. Representa una pérdida drástica de tiempo y carece de dinamismo analítico."
+                            }
+                        ]
+                    }
+                ]
+            },
+            finanzas: {
+                title: "La Fuga de Impuestos de 'CrediFin'",
+                desc: "En el departamento de análisis tributario, un analista alteró accidentalmente una de las fórmulas de concatenación en la pestaña de consolidación del libro de Excel. La hoja sumó por error valores de casillas de retenciones no autorizadas. Esto provocó una inconsistencia de $20,000 USD detectada por los entes reguladores, resultando en multas y auditorías extraordinarias.",
+                m2DiagProblem: "Un asistente financiero generó un recibo de cobro asignado a la factura 'INV-8877'. Dicha factura jamás fue emitida. El dinero entró a tesorería pero no hay forma de relacionarlo de forma legal o lógica a una deuda real.",
+                m2DiagOptA: "Falta de una restricción transaccional de integridad referencial: El motor no debió aceptar la factura 'INV-8877' si ésta no residía en la base central.",
+                m2DiagOptB: "Error de formulación de la celda de Excel que se soluciona agregando un formato condicional llamativo de color rojo.",
+                m2DiagCorrect: "A",
+                m2DiagFeedbackCorrect: "¡Precisión impecable! En finanzas, evitar los datos 'huérfanos' es crucial. Access restringe la adición de cobros a facturas inexistentes, impidiendo descuadres contables.",
+                m2DiagFeedbackIncorrect: "Los colores de advertencia pueden ignorarse. La solución financiera definitiva radica en el bloqueo transaccional por herencia de datos (Integridad Referencial). Míralo en MS Access.",
+                
+                // Simulación Micro 3
+                simChallenges: [
+                    {
+                        level: "Nivel 1: Integridad de Cuentas por Cobrar",
+                        question: "Para estructurar un sistema contable que evite el ingreso de recibos de cobro atados a facturas falsas o inexistentes, ¿cuál es el plan de diseño en Access?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Crear una tabla 'Facturas' y una tabla 'Cobros', y establecer una relación uno a muchos mediante 'ID_Factura', exigiendo integridad referencial para rechazar cobros huérfanos.",
+                                points: 50,
+                                explanation: "¡Perfecto! Este bloqueo transaccional estricto es lo que diferencia a una base contable robusta de un libro de Excel susceptible a fraudes o descuadres."
+                            },
+                            {
+                                id: "B",
+                                text: "Guardar todo en un libro plano de Excel y usar fórmulas de BUSCARV con macros que lancen un cartel visual de advertencia.",
+                                points: 20,
+                                explanation: "Insuficiente. Las macros pueden deshabilitarse fácilmente en el inicio y las fórmulas de Excel se rompen con facilidad al arrastrar celdas."
+                            }
+                        ]
+                    },
+                    {
+                        level: "Nivel 2: Seguridad en el Flujo Contable",
+                        question: "Se detecta que los auxiliares cambian accidentalmente los montos históricos de facturas ya cobradas, alterando cierres fiscales aprobados. ¿Cómo lo evitas estructuralmente?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Diseñar un Formulario en Access para el registro de nuevos cobros, y bloquear por propiedades el acceso de edición a los registros históricos del balance mediante roles de visualización.",
+                                points: 50,
+                                explanation: "¡Fabuloso! Dejas el registro abierto solo para auditorías autorizadas, mientras los operadores diarios están limitados a ingresar nuevos cobros de forma inmutable."
+                            },
+                            {
+                                id: "B",
+                                text: "Proteger la hoja de Excel con contraseña genérica compartida entre todos los empleados de la sucursal administrativa.",
+                                points: 15,
+                                explanation: "Altamente inseguro. Las contraseñas compartidas se difunden rápidamente y su revelación destruye el control de trazabilidad en el departamento."
+                            }
+                        ]
+                    },
+                    {
+                        level: "Nivel 3: Análisis de Margen y Auditorías",
+                        question: "La Junta Directiva te solicita una auditoría integral que determine el margen de rentabilidad por cliente y proyecte el pago de impuestos anual. ¿Cuál es el proceso ideal?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Diseñar consultas SQL agrupadas de Rentabilidad en Access, conectarlas desde Excel para hacer proyecciones matriciales rápidas mediante tablas de datos financieras y gráficos dinámicos.",
+                                points: 50,
+                                explanation: "¡Excelente! Empleas la velocidad y seguridad de consulta SQL en Access para limpiar el volumen de datos y la capacidad matemática avanzada de Excel para simulaciones dinámicas."
+                            },
+                            {
+                                id: "B",
+                                text: "Exportar los datos a PDF e intentar calcular las proyecciones usando lápiz, papel y un cuadro de proyección estático.",
+                                points: 10,
+                                explanation: "Muy rudimentario. Limita el análisis predictivo y carece de la flexibilidad necesaria para contestar preguntas sobre escenarios cambiantes."
+                            }
+                        ]
+                    }
+                ]
+            },
+            salud: {
+                title: "El Historial Clínico Duplicado",
+                desc: "En una IPS médica se gestionaba el listado de pacientes con alergias graves en un archivo de Excel plano. Al registrarse un paciente dos veces bajo identificaciones ligeramente distintas (ej: 'C.C. 1020' y 'CC1020'), el sistema no detectó la alergia a la penicilina en el segundo registro. Se le administró el medicamento con consecuencias médicas severas y una demanda legal en proceso.",
+                m2DiagProblem: "El laboratorio clínico procesó un análisis de sangre y registró el resultado clínico para un supuesto paciente 'ID-000'. En el archivo maestro de admisiones de la clínica, ningún paciente existe con esa cédula.",
+                m2DiagOptA: "Carencia de reglas de integridad de datos entre el laboratorio y admisiones que exijan la validación del ID del paciente en tiempo real.",
+                m2DiagOptB: "Un malentendido de comunicación telefónica entre el laboratorio y la central de enfermería.",
+                m2DiagCorrect: "A",
+                m2DiagFeedbackCorrect: "¡Es correcto! El software de salud debe ser inflexible. Un motor relacional exige que el paciente esté registrado primero en el maestro antes de asignarle exámenes, salvando vidas y evitando demandas.",
+                m2DiagFeedbackIncorrect: "La comunicación telefónica es propensa al error. El software médico debe forzar la integridad lógica del dato clínico de manera obligatoria. Explóralo detalladamente en la teoría de Access.",
+                
+                // Simulación Micro 3
+                simChallenges: [
+                    {
+                        level: "Nivel 1: Prevención de Historias Clínicas Duplicadas",
+                        question: "Para evitar categóricamente duplicar pacientes por tipeos inconsistentes en la IPS (ej: '1020-CC' vs 'CC1020'), ¿cómo configuras la tabla Maestro en Access?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Configurar el campo 'Numero_Documento' como clave primaria (Primary Key) de tipo entero/numérico estricto y aplicar una máscara de entrada para homologar el formato del documento.",
+                                points: 50,
+                                explanation: "¡Decisión vital impecable! Al establecer el número puro como clave primaria, Access impedirá físicamente la duplicidad lógica de registros, protegiendo al paciente de cruces de información."
+                            },
+                            {
+                                id: "B",
+                                text: "Dejar el campo en texto libre y pedirle a la secretaria que mire el monitor detenidamente para verificar si el paciente ya fue ingresado antes.",
+                                points: 15,
+                                explanation: "Sumamente riesgoso. El factor de fatiga humana del personal administrativo es alto y es la causa de la mayoría de los eventos adversos clínicos."
+                            }
+                        ]
+                    },
+                    {
+                        level: "Nivel 2: Registro Concurrente de Triaje",
+                        question: "Cinco enfermeros en urgencias necesitan registrar de forma simultánea signos vitales de pacientes que van ingresando. El archivo original en Excel se bloqueaba constantemente. ¿Cómo lo resuelves en Access?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Dividir la base de datos en tablas vinculadas (Backend centralizado) y formularios locales de captura de triaje (Frontend en cada tablet o equipo de enfermería).",
+                                points: 50,
+                                explanation: "¡Excelente! La división de Access soporta flujos concurrentes de escritura de datos masivos en redes de salud, erradicando los bloqueos y la pérdida de planillas clínicas."
+                            },
+                            {
+                                id: "B",
+                                text: "Instalar una alarma acústica en el puesto de enfermería para que solo un enfermero use el computador a la vez mientras los otros esperan de pie.",
+                                points: 10,
+                                explanation: "Incompatible con emergencias médicas. Los tiempos de respuesta en el triaje de salud requieren operación simultánea inmediata."
+                            }
+                        ]
+                    },
+                    {
+                        level: "Nivel 3: Vigilancia Epidemiológica Integral",
+                        question: "La Secretaría de Salud te pide un mapa de indicadores interactivo sobre brotes infecciosos históricos atendidos en tu clínica. ¿Cuál es el proceso de integración correcto?",
+                        options: [
+                            {
+                                id: "A",
+                                text: "Modelar una consulta de epidemiología agrupada en Access que extraiga diagnósticos consolidados, y vincularla en tiempo real con Excel mediante conexiones nativas para armar gráficos de tendencia.",
+                                points: 50,
+                                explanation: "¡Soberbio! Garantizas la seguridad y confidencialidad de la historia clínica cruda en Access y aprovechas los gráficos y las dinámicas rápidas de Excel para el reporte ministerial."
+                            },
+                            {
+                                id: "B",
+                                text: "Imprimir todo el archivo clínico en papel continuo y mapear los brotes pintando puntos con un resaltador de color sobre un plano físico.",
+                                points: 10,
+                                explanation: "Método obsoleto, lento y propenso a errores. Limita la toma de decisiones rápidas de salud pública ante emergencias sanitarias."
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Seleccionar sector productivo de manera reactiva (DUA y Gagné 1)
+        function selectSector(sectorId) {
+            state.selectedSector = sectorId;
+            
+            // Cambiar estilos visuales de botones de selección
+            document.querySelectorAll('.sector-btn').forEach(btn => {
+                btn.classList.remove('border-sena-green', 'bg-white', 'shadow-md');
+                btn.classList.add('border-transparent', 'bg-slate-100');
+            });
+            const activeBtn = document.getElementById(`btn-sec-${sectorId}`);
+            activeBtn.classList.remove('border-transparent', 'bg-slate-100');
+            activeBtn.classList.add('border-sena-green', 'bg-white', 'shadow-md');
+
+            // Actualizar interfaz del caso adaptativo
+            document.getElementById('case-title').innerText = sectorData[sectorId].title;
+            document.getElementById('case-description').innerText = sectorData[sectorId].desc;
+            document.getElementById('case-description').classList.remove('italic');
+
+            // NUEVO: Actualizar textos de evaluación diagnóstica estructural del Micro 2
+            document.getElementById('m2-diag-sector-label').innerText = sectorId;
+            document.getElementById('m2-diag-problem-desc').innerText = sectorData[sectorId].m2DiagProblem;
+            document.getElementById('m2-diag-optA').innerText = sectorData[sectorId].m2DiagOptA;
+            document.getElementById('m2-diag-optB').innerText = sectorData[sectorId].m2DiagOptB;
+
+            // Reiniciar estado de simulación para el nuevo sector
+            state.simStep = 1;
+            state.simAnswers = { 1: null, 2: null, 3: null };
+            renderSimStep();
+        }
+
+        // Selección por defecto en carga de la página
+        window.addEventListener('DOMContentLoaded', () => {
+            selectSector('logistica');
+        });
+
+        /* NAVEGACIÓN SPA */
+        function navigate(microNumber) {
+            document.querySelectorAll('.micro-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(`micro${microNumber}`).classList.add('active');
+            
+            state.currentMicro = microNumber;
+            updateProgress();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ACTUALIZAR BARRA DE PROGRESO DE LA SESIÓN */
+        function updateProgress() {
+            let percentage = ((state.currentMicro - 1) / 3) * 100;
+            
+            if (state.quizCompleted) {
+                percentage = 100;
+            }
+
+            const bar = document.getElementById('progress-bar');
+            const text = document.getElementById('progress-text');
+            const container = document.getElementById('progress-container');
+            
+            bar.style.width = percentage + '%';
+            text.innerText = Math.round(percentage) + '%';
+            container.setAttribute('aria-valuenow', Math.round(percentage));
+        }
+
+        /* CONTROL DE TABS (MICRO 2) */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+            
+            document.querySelectorAll('[id^="btn-tab-"]').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600');
+                btn.classList.add('border-transparent', 'text-slate-400');
+                btn.setAttribute('aria-selected', 'false');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-tab-${tabId}`);
+            activeBtn.classList.add('border-blue-500', 'text-blue-600');
+            activeBtn.classList.remove('border-transparent', 'text-slate-400');
+            activeBtn.setAttribute('aria-selected', 'true');
+        }
+
+        /* EVALUACIÓN DIAGNÓSTICA DE ENTRADA AL CONTENIDO (MICRO 2) */
+        function evaluateMicro2Diagnostic() {
+            const q = document.querySelector('input[name="m2-diag-q"]:checked')?.value;
+            const feedbackDiv = document.getElementById('m2-diagnostic-result');
+            
+            if (!q) {
+                feedbackDiv.classList.remove('hidden', 'bg-green-50', 'border-green-500', 'text-green-800', 'bg-red-50', 'border-red-500', 'text-red-800');
+                feedbackDiv.classList.add('bg-amber-50', 'border-amber-500', 'text-amber-800');
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold">⚠️ Diagnóstico de Estructura Incompleto</p>
+                    <p>Por favor, selecciona una hipótesis técnica antes de realizar el diagnóstico.</p>
+                `;
+                feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+
+            const currentSectorInfo = sectorData[state.selectedSector];
+            const isCorrect = (q === currentSectorInfo.m2DiagCorrect);
+            
+            state.micro2DiagnosticCompleted = true;
+            
+            // Recompensa en puntos acumulativos del ecosistema gamificado
+            let diagPoints = isCorrect ? 40 : 15;
+            state.points += diagPoints;
+            document.getElementById('current-score').innerText = state.points;
+
+            feedbackDiv.classList.remove('hidden', 'bg-amber-50', 'border-amber-500', 'text-amber-800');
+            
+            if (isCorrect) {
+                feedbackDiv.className = "mt-4 p-4 rounded-xl border-l-4 bg-green-50 border-green-500 text-green-800 text-xs animate-fadeIn";
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold text-sm">🎯 ¡Diagnóstico Acertado! (+${diagPoints} pts)</p>
+                    <p class="mt-1">${currentSectorInfo.m2DiagFeedbackCorrect}</p>
+                `;
+            } else {
+                feedbackDiv.className = "mt-4 p-4 rounded-xl border-l-4 bg-red-50 border-red-500 text-red-800 text-xs animate-fadeIn";
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold text-sm">💡 Pista Técnica Diagnóstica (+${diagPoints} pts)</p>
+                    <p class="mt-1">${currentSectorInfo.m2DiagFeedbackIncorrect}</p>
+                `;
+            }
+
+            // Desbloquear Contenedor de Teoría e interactivos en el Micro 2
+            const theoryCont = document.getElementById('m2-theory-container');
+            theoryCont.classList.remove('opacity-40', 'pointer-events-none', 'filter', 'blur-[2px]');
+            
+            const lockNotice = document.getElementById('m2-lock-notice');
+            if (lockNotice) {
+                lockNotice.className = "bg-green-50 text-green-700 px-4 py-2 rounded-lg text-xs mb-6 flex items-center justify-between";
+                lockNotice.innerHTML = `<span class="font-bold">🔓 ¡Estructura Desbloqueada! Ahora cuentas con bases críticas para profundizar en Excel, Access e Integración.</span>`;
+            }
+
+            // Habilitar botón continuar hacia Micro 3
+            const continueBtn = document.getElementById('btn-m2-continue');
+            continueBtn.disabled = false;
+            continueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            // Deshabilitar inputs de este diagnóstico para asegurar inmutabilidad de la recompensa
+            document.querySelectorAll('#m2-diagnostic-quiz input').forEach(input => input.disabled = true);
+            document.getElementById('btn-m2-diagnostic').disabled = true;
+            document.getElementById('btn-m2-diagnostic').classList.add('opacity-50', 'cursor-not-allowed');
+
+            feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /* EVALUACIÓN DIAGNÓSTICA INICIAL (MICRO 1) */
+        function evaluateDiagnostic() {
+            const q1 = document.querySelector('input[name="diag-q1"]:checked')?.value;
+            const q2 = document.querySelector('input[name="diag-q2"]:checked')?.value;
+            const q3 = document.querySelector('input[name="diag-q3"]:checked')?.value;
+
+            // Análisis de dolores anteriores reportados
+            const expCount = [
+                document.getElementById('exp1').checked,
+                document.getElementById('exp2').checked,
+                document.getElementById('exp3').checked,
+                document.getElementById('exp4').checked
+            ].filter(Boolean).length;
+
+            const feedbackDiv = document.getElementById('diagnostic-result');
+
+            if (!q1 || !q2 || !q3) {
+                feedbackDiv.classList.remove('hidden', 'bg-green-50', 'border-green-500', 'text-green-800', 'bg-blue-50', 'border-blue-500', 'text-blue-800');
+                feedbackDiv.classList.add('bg-amber-50', 'border-amber-500', 'text-amber-800');
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold">⚠️ Diagnóstico Incompleto</p>
+                    <p class="text-sm">Por favor, responde las tres preguntas para que podamos diagnosticar tus saberes de partida.</p>
+                `;
+                feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+
+            let correctAnswers = 0;
+            if (q1 === 'B') correctAnswers++;
+            if (q2 === 'A') correctAnswers++;
+            if (q3 === 'B') correctAnswers++;
+
+            state.diagnosticCompleted = true;
+            
+            // Puntos de partida basados en aciertos y experiencias previas evaluadas
+            let basePoints = (correctAnswers * 20) + (expCount * 5);
+            state.points += basePoints;
+            document.getElementById('current-score').innerText = state.points;
+
+            feedbackDiv.classList.remove('hidden', 'bg-amber-50', 'border-amber-500', 'text-amber-800');
+
+            let expFeedback = "";
+            if (expCount >= 3) {
+                expFeedback = "Has vivido directamente las fallas del trabajo con hojas de cálculo compartidas. Esto es fantástico para tu aprendizaje; hoy entenderás el porqué técnico detrás de estas limitantes.";
+            } else if (expCount > 0) {
+                expFeedback = "Tus experiencias te servirán como punto de comparación ideal para valorar las soluciones relacionales.";
+            } else {
+                expFeedback = "No has sufrido directamente pérdidas catastróficas de datos, pero la prevención técnica en tu área es indispensable.";
+            }
+
+            const sectorStr = state.selectedSector.toUpperCase();
+
+            if (correctAnswers === 3) {
+                feedbackDiv.classList.add('bg-green-50', 'border-green-500', 'text-green-800');
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold text-base">🎯 Perfil Diagnóstico: Administrador de Datos Avanzado (Nivel Alto) + ${basePoints} pts</p>
+                    <p class="text-xs mt-1 mb-2"><strong>Contexto de Experiencia [${sectorStr}]:</strong> ${expFeedback}</p>
+                    <p class="text-sm">¡Impresionante! Tienes un excelente entendimiento conceptual de la diferencia entre hojas de cálculo y bases de datos. Estás listo para dominar la arquitectura de MS Access y aplicarla en tus tareas.</p>
+                `;
+            } else if (correctAnswers >= 1) {
+                feedbackDiv.classList.add('bg-blue-50', 'border-blue-500', 'text-blue-800');
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold text-base">🔍 Perfil Diagnóstico: Analista Explorador (Nivel Medio) + ${basePoints} pts</p>
+                    <p class="text-xs mt-1 mb-2"><strong>Contexto de Experiencia [${sectorStr}]:</strong> ${expFeedback}</p>
+                    <p class="text-sm">¡Buen punto de partida! Tienes bases empíricas sólidas sobre el orden de la información. Este módulo interactivo te dará los cimientos formales para dar el salto y diseñar bases estructuradas y robustas.</p>
+                `;
+            } else {
+                feedbackDiv.classList.add('bg-slate-100', 'border-slate-500', 'text-slate-800');
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold text-base">🌱 Perfil Diagnóstico: Gestor de Datos en Crecimiento (Nivel Básico) + ${basePoints} pts</p>
+                    <p class="text-xs mt-1 mb-2"><strong>Contexto de Experiencia [${sectorStr}]:</strong> ${expFeedback}</p>
+                    <p class="text-sm">¡Excelente inicio! Al no tener conceptos heredados, asimilarás de manera óptima las mejores prácticas sin sesgos técnicos. Aprenderás a resolver los desafíos más comunes usando bases de datos seguras.</p>
+                `;
+            }
+
+            // Desbloquear botón de avance al Micro 2
+            document.getElementById('challenge-action').classList.remove('hidden');
+            
+            // Bloquear campos de la evaluación para garantizar la inmutabilidad de los puntos asignados
+            document.querySelectorAll('#diagnostic-quiz input').forEach(input => input.disabled = true);
+            document.querySelectorAll('#experience-checklist input').forEach(input => input.disabled = true);
+            document.getElementById('btn-diagnostic').disabled = true;
+            document.getElementById('btn-diagnostic').classList.add('opacity-50', 'cursor-not-allowed');
+
+            feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+
+        /* NUEVO MOTOR DE SIMULACIÓN INTERACTIVA (MICRO 3) */
+        function renderSimStep() {
+            const currentSector = state.selectedSector;
+            const step = state.simStep;
+            const challenge = sectorData[currentSector].simChallenges[step - 1];
+
+            // Actualizar labels del monitor superior
+            document.getElementById('sim-active-sector-title').innerText = `Entorno: ${currentSector}`;
+            document.getElementById('sim-step-indicator').innerText = `${step} / 3`;
+            document.getElementById('sim-points').innerText = state.points;
+            document.getElementById('current-score').innerText = state.points;
+
+            // Actualizar barra de progreso interna de Micro 3
+            const internalProgress = (step / 3) * 100;
+            document.getElementById('sim-progress-bar').style.width = `${internalProgress}%`;
+
+            // Cargar datos del reto
+            document.getElementById('sim-challenge-level').innerText = challenge.level;
+            document.getElementById('sim-challenge-question').innerText = challenge.question;
+
+            // Inyectar opciones
+            const optionsList = document.getElementById('sim-options-list');
+            optionsList.innerHTML = '';
+            
+            // Comprobar si ya se respondió esta pregunta anteriormente
+            const previousAnswer = state.simAnswers[step];
+
+            challenge.options.forEach(opt => {
+                const isChecked = previousAnswer === opt.id ? 'checked' : '';
+                const isDisabled = previousAnswer !== null ? 'disabled' : '';
+
+                const optionHTML = `
+                    <label class="flex items-start p-3 bg-slate-800 border border-slate-700 rounded-lg cursor-pointer hover:bg-slate-700/50 transition-all gap-3 ${previousAnswer !== null ? 'opacity-85' : ''}">
+                        <input type="radio" name="sim-option" value="${opt.id}" ${isChecked} ${isDisabled} onchange="solveSimStep('${opt.id}')" class="mt-1 accent-purple-500">
+                        <span class="text-xs text-slate-200">
+                            <strong>[Opción ${opt.id}]</strong> ${opt.text}
+                        </span>
+                    </label>
+                `;
+                optionsList.insertAdjacentHTML('beforeend', optionHTML);
+            });
+
+            // Controlar visibilidad del feedback guardado
+            const feedbackDiv = document.getElementById('sim-immediate-feedback');
+            if (previousAnswer) {
+                const selectedOpt = challenge.options.find(o => o.id === previousAnswer);
+                const isCorrect = selectedOpt.points === 50;
+
+                feedbackDiv.classList.remove('hidden');
+                feedbackDiv.className = `mt-4 p-4 rounded-lg border-l-4 text-xs ${isCorrect ? 'bg-green-950/40 border-green-500 text-green-300' : 'bg-red-950/40 border-red-500 text-red-300'}`;
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold">${isCorrect ? '✅ Solución de Alto Impacto (+50 pts)' : '⚠️ Solución Parcial o Riesgosa (+15/20 pts)'}</p>
+                    <p class="mt-1 font-medium">${selectedOpt.explanation}</p>
+                `;
+                document.getElementById('btn-sim-next').disabled = false;
+            } else {
+                feedbackDiv.classList.add('hidden');
+                document.getElementById('btn-sim-next').disabled = true;
+            }
+
+            // Controlar botones de navegación de la simulación
+            document.getElementById('btn-sim-prev').disabled = step === 1;
+        }
+
+        /* PROCESADOR DE RESPUESTAS EN LA AUDITORÍA DE MICRO 3 */
+        function solveSimStep(choice) {
+            const step = state.simStep;
+            const challenge = sectorData[state.selectedSector].simChallenges[step - 1];
+            const selectedOpt = challenge.options.find(opt => opt.id === choice);
+
+            // Guardar respuesta del aprendiz en el estado
+            state.simAnswers[step] = choice;
+
+            // Asignar puntos al score general
+            state.points += selectedOpt.points;
+            
+            // Re-renderizar para congelar controles y desplegar el feedback explicativo
+            renderSimStep();
+
+            // Comprobar si completó todos los 3 pasos para desbloquear el examen final (Micro 4)
+            if (state.simAnswers[1] !== null && state.simAnswers[2] !== null && state.simAnswers[3] !== null) {
+                const finishBtn = document.getElementById('btn-next-to-quiz');
+                finishBtn.disabled = false;
+                finishBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Navegación secuencial por la simulación
+        function changeSimStep(direction) {
+            const nextStep = state.simStep + direction;
+            if (nextStep >= 1 && nextStep <= 3) {
+                state.simStep = nextStep;
+                renderSimStep();
+            }
+        }
+
+
+        /* LÓGICA DE LA EVALUACIÓN FINAL (MICRO 4) */
+        function checkFinalQuiz() {
+            const q1Value = document.querySelector('input[name="final-q1"]:checked')?.value;
+            const errorFeedback = document.getElementById('quiz-feedback-error');
+            
+            if (!q1Value) {
+                errorFeedback.innerText = "Por favor, selecciona una respuesta antes de enviar la evaluación.";
+                errorFeedback.classList.remove('hidden');
+                return;
+            }
+
+            errorFeedback.classList.add('hidden');
+
+            if (q1Value === 'b') {
+                state.quizCompleted = true;
+                state.points += 100;
+                document.getElementById('current-score').innerText = state.points;
+                
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('feedback-final').classList.remove('hidden');
+                
+                updateProgress(); // Forzar progreso al 100%
+            } else {
+                errorFeedback.innerText = "Respuesta incorrecta. Pista: Piensa en el almacenamiento multidimensional en tablas normalizadas e independientes de Access versus la estructura plana bidimensional de Excel. ¡Vuelve a intentarlo!";
+                errorFeedback.classList.remove('hidden');
+            }
+        }
+
+        /* DETECCIÓN DE ERRORES DEL VIDEO DE MS ACCESS */
+        window.addEventListener('DOMContentLoaded', () => {
+            const video = document.getElementById('tutorialVideo');
+            const errorMsg = document.getElementById('video-error-msg');
+            
+            if (video) {
+                video.addEventListener('error', () => {
+                    errorMsg.classList.remove('hidden');
+                }, true);
+            }
+        });
+    </script>
+</body>
+</html>
